@@ -1,4 +1,6 @@
 import 'dart:convert';
+// Flutter 3.50 retains this compatibility library.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -62,8 +64,8 @@ class _SettingsPageState extends State<SettingsPage>{
   @override void dispose(){for(final c in controllers){c.dispose();}super.dispose();}
   @override Widget build(BuildContext context)=>ListView(padding:const EdgeInsets.all(16),children:[
     for(int i=0;i<3;i++) Padding(padding:const EdgeInsets.symmetric(vertical:8),child:TextField(controller:controllers[i],keyboardType:const TextInputType.numberWithOptions(decimal:true),decoration:InputDecoration(labelText:['杠杆倍数','盈亏比（收益 / 风险）','资金风险率（%）'][i],border:const OutlineInputBorder()))),
-    DropdownButtonFormField<int>(value:precision,decoration:const InputDecoration(labelText:'仓位小数位数（向下取整）'),items:[for(int i=0;i<=12;i++)DropdownMenuItem(value:i,child:Text('$i'))],onChanged:(v)=>setState(()=>precision=v!)),
-    DropdownButtonFormField<int>(value:theme,decoration:const InputDecoration(labelText:'主题'),items:[for(int i=0;i<3;i++)DropdownMenuItem(value:i,child:Text(['跟随系统','浅色','深色'][i]))],onChanged:(v)=>setState(()=>theme=v!)),
+    DropdownButtonFormField<int>(key:ValueKey(precision),initialValue:precision,decoration:const InputDecoration(labelText:'仓位小数位数（向下取整）'),items:[for(int i=0;i<=12;i++)DropdownMenuItem(value:i,child:Text('$i'))],onChanged:(v)=>setState(()=>precision=v!)),
+    DropdownButtonFormField<int>(key:ValueKey(theme),initialValue:theme,decoration:const InputDecoration(labelText:'主题'),items:[for(int i=0;i<3;i++)DropdownMenuItem(value:i,child:Text(['跟随系统','浅色','深色'][i]))],onChanged:(v)=>setState(()=>theme=v!)),
     if(error!=null)Text(error!,style:TextStyle(color:Theme.of(context).colorScheme.error)),
     const SizedBox(height:20),FilledButton(onPressed:saving?null:() async {final v=controllers.map((c)=>c.text.trim()).toList();try{calculate('100','100','99',v[0],v[2],v[1],precision);setState(()=>saving=true);await widget.onSave(v,precision,theme);}catch(e){if(mounted)setState((){error='设置无效或保存失败';saving=false;});}},child:const Text('保存设置')),
     TextButton(onPressed:()=>setState((){controllers[0].text='10';controllers[1].text='2';controllers[2].text='10';precision=6;theme=0;error=null;}),child:const Text('恢复默认设置'))]);

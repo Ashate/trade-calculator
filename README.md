@@ -18,3 +18,6 @@ flutter run
 ```
 
 CI 自动生成 Android 平台文件。应用设置及历史使用 SharedPreferences JSON 本地存储，未引入 SQLite。历史点击恢复输入及当时设置。默认杠杆 10、盈亏比 2、风险率 10%，仅为示例参数。仓位精度默认 6 位，价格保留计算精度。
+
+
+CI 固定 Flutter 3.50.3；Material 兼容导入仅对该行抑制弃用提示，其他静态检查保持严格。
